@@ -1,9 +1,11 @@
 # OrderFlow Frontends
 
-## Landing page and staff workspaces
-Open `index.html` for the public landing page and `login.html` to choose a demo staff role. The role screen routes till staff to `till/`, kitchen and collection staff to `station/`, and administrators to `admin/`. Administrators get navigation to all workspaces; staff only get their assigned workspace. The customer order display remains public and read-only.
+## Landing page, staff accounts and workspaces
+Open `index.html` for the public landing page. On first use, `login.html` guides the owner through creating the first administrator and shows the generated Staff ID and PIN. Administrators can then create staff accounts, assign till, kitchen and collection, or administrator roles, deactivate accounts, and reset PINs from the admin overview. Every account receives a generated Staff ID and PIN.
 
-The demo stores the chosen name and role in `sessionStorage` and records each order event in shared demo data. This is for workflow demonstrations only: browser-side roles can be bypassed, and browser storage is not a reliable audit log. Real staff access and auditing require server-side authentication, authorization and event storage.
+Till staff sign in to `till/`; kitchen and collection staff sign in to `station/`; administrators sign in to `admin/` and get navigation to all workspaces. The customer order display at `display/` is public and read-only. The apps share demo orders when served from the same origin.
+
+Staff directory, PINs and order activity are stored in browser storage for this prototype. Browser-side role checks can be bypassed, and local storage is not a dependable audit log. Real staff access and auditing require server-side authentication, authorization and event storage.
 
 Four static apps, styled as paper order tickets on a dark pass board.
 
