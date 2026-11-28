@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OrderFlow - Admin</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1 class="brand"><b>OrderFlow</b><span>Admin</span></h1>
+    <div class="bar-right">
+      <button class="btn ghost" id="reset" type="button">Reset demo data</button>
+    </div>
+  </header>
+
+  <main class="admin">
+    <section class="tally" aria-label="Order totals">
+      <div class="tile" style="--c:var(--new)"><span>Incoming</span><strong id="t-new">0</strong></div>
+      <div class="tile" style="--c:var(--prep)"><span>Preparing</span><strong id="t-preparing">0</strong></div>
+      <div class="tile" style="--c:var(--ready)"><span>Ready</span><strong id="t-ready">0</strong></div>
+      <div class="tile" style="--c:var(--done)"><span>Collected</span><strong id="t-collected">0</strong></div>
+    </section>
+
+    <section class="times" aria-label="Average times">
+      <div><span>Average time to accept</span><strong id="avg-accept">–</strong></div>
+      <div><span>Average time to prepare</span><strong id="avg-prep">–</strong></div>
+      <div><span>Average wait for collection</span><strong id="avg-wait">–</strong></div>
+    </section>
+
+    <section class="roll-wrap" aria-labelledby="h-act">
+      <h2 id="h-act">Order activity</h2>
+      <div class="ticket roll"><div class="paper">
+        <div class="roll-head">Till roll<span id="roll-date"></span></div>
+        <div class="perf"></div>
+        <ol class="roll-list" id="roll"></ol>
+      </div></div>
+    </section>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

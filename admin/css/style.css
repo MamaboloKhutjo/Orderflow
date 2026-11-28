@@ -1,0 +1,35 @@
+/* Admin: counts as colour-edged tiles, activity as a till roll */
+.admin { max-width: 980px; margin: 0 auto; padding: 28px 28px 60px; display: grid; gap: 26px; }
+
+.tally { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tile { background: var(--board-2); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 4px; padding: 16px 18px 18px; }
+.tile span { color: var(--text-dim); font-size: 15px; }
+.tile strong { display: block; margin-top: 6px; font: 800 64px/1 var(--display); }
+
+.times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.times div { padding: 4px 0 4px 16px; border-left: 3px solid var(--steel); }
+.times span { display: block; color: var(--text-dim); font-size: 14px; }
+.times strong { font: 700 30px/1.2 var(--display); letter-spacing: .02em; }
+
+.roll-wrap h2 { margin: 0 0 4px; font: 800 28px/1 var(--display); letter-spacing: .03em; }
+.roll-wrap .ticket { --lane: var(--board); margin-top: 18px; }
+.roll-wrap .ticket::before { display: none; }
+.roll-head { display: flex; justify-content: space-between; font: 600 14px/1 var(--mono); color: var(--ink-dim); padding-top: 4px; }
+.roll-list { list-style: none; margin: 0; padding: 0; font: 500 14px/1.4 var(--mono); }
+.roll-list li { display: grid; grid-template-columns: 84px 1fr auto 11ch; gap: 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px dotted #c9c3b3; }
+.roll-list li:last-child { border-bottom: 0; }
+.roll-list .id { font: 800 24px/1 var(--display); }
+.roll-list .what { color: var(--ink); }
+.roll-list .when { color: var(--ink-dim); text-align: right; white-space: nowrap; }
+.tag { font: 800 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 3px; color: #fff; background: var(--c); }
+.tag.new { --c: var(--stamp-red); }
+.tag.preparing { --c: #a8741a; }
+.tag.ready { --c: var(--stamp-green); }
+.tag.collected { --c: #5d6670; }
+
+@media (max-width: 760px) {
+  .tally { grid-template-columns: repeat(2, 1fr); }
+  .times { grid-template-columns: 1fr; }
+  .roll-list li { grid-template-columns: 76px 1fr auto; }
+  .roll-list .when { grid-column: 2 / -1; text-align: left; }
+}

@@ -1,0 +1,90 @@
+/* Station: ticket rail + collection desk */
+.station {
+  display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 0;
+  min-height: calc(100vh - 62px);
+}
+.rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.lane { padding: 0 20px 40px; border-right: 1px solid var(--line); background: var(--board-2); --lane: var(--board-2); }
+.lane:nth-child(2) { background: #1a1d21; --lane: #1a1d21; }
+.lane:nth-child(3) { background: var(--board-2); }
+
+/* the steel rail the tickets hang from */
+.lane-head {
+  position: sticky; top: 0; z-index: 3;
+  display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px;
+  margin: 0 -20px; padding: 18px 20px 14px;
+  background: inherit; border-bottom: 5px solid var(--steel);
+  box-shadow: 0 6px 0 -3px #0006;
+}
+.lane-head h2 { margin: 0; font: 800 30px/1 var(--display); letter-spacing: .03em; }
+.lane-head p { grid-column: 1 / -1; margin: 6px 0 0; color: var(--text-dim); font-size: 14px; }
+.count {
+  min-width: 38px; padding: 4px 10px; text-align: center; border-radius: 4px;
+  font: 700 22px/1 var(--display); color: var(--ink); background: var(--c);
+}
+.lane[data-status="new"] { --c: var(--new); }
+.lane[data-status="preparing"] { --c: var(--prep); }
+.lane[data-status="ready"] { --c: var(--ready); }
+
+.tickets { display: grid; gap: 10px; padding-top: 8px; max-width: 340px; margin: 0 auto; }
+.lane .empty { border: 2px dashed var(--line); border-radius: 8px; margin-top: 24px; }
+
+/* the newest unaccepted ticket asks for attention */
+.ticket.is-new .t-time b { color: var(--stamp-red); }
+
+/* ---------- collection desk ---------- */
+.desk { --lane: var(--board); background: var(--board); border-left: 1px solid var(--line); padding: 22px 22px 40px; }
+.desk h2 { margin: 0; font: 800 30px/1 var(--display); letter-spacing: .03em; }
+.desk h3 { margin: 28px 0 10px; font: 600 18px/1 var(--display); letter-spacing: .05em; color: var(--text-dim); }
+.desk-help { margin: 8px 0 20px; color: var(--text-dim); font-size: 14px; }
+
+#verify-form label { display: block; font-size: 14px; color: var(--text-dim); margin-bottom: 6px; }
+.entry {
+  display: flex; align-items: center; gap: 6px; padding: 0 14px;
+  background: var(--paper); color: var(--ink); border-radius: 4px; margin-bottom: 10px;
+}
+.entry span { font: 700 34px/1 var(--display); color: var(--ink-dim); }
+.entry input {
+  flex: 1; min-width: 0; border: 0; background: none; color: inherit; outline: none;
+  padding: 10px 0; font: 800 44px/1 var(--display); letter-spacing: .1em;
+}
+.entry:focus-within { outline: 3px solid var(--prep); }
+.entry input::placeholder { color: #b6b0a2; }
+#verify-form .btn { width: 100%; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  appearance: none; cursor: pointer; border: 0; border-radius: 4px; padding: 9px 13px;
+  background: var(--board-3); color: var(--text); font: 700 22px/1 var(--display); letter-spacing: .04em;
+  box-shadow: inset 4px 0 0 var(--ready);
+}
+.chip:hover { background: var(--steel); }
+.muted { color: var(--text-dim); font-size: 14px; margin: 0; }
+
+.log { list-style: none; margin: 0; padding: 0; font: 500 14px/1 var(--mono); color: var(--text-dim); }
+.log li { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+.log b { color: var(--text); font-weight: 600; }
+
+/* result slip */
+#result { margin-top: 18px; }
+.slip { position: relative; }
+.slip .paper { padding-bottom: 26px; }
+.slip h4 { margin: 0 0 4px; font: 800 26px/1 var(--display); letter-spacing: .02em; }
+.slip p { margin: 4px 0 14px; font-size: 14px; color: var(--ink-dim); }
+.slip ul { list-style: none; padding: 0; margin: 10px 0 14px; font: 500 14px/1.4 var(--mono); }
+.slip .btn { background: var(--stamp-green); color: #fff; width: 100%; }
+.slip .btn:hover { background: #17673f; }
+.slip.bad .paper::before { background: var(--stamp-red); }
+.slip.ok .paper::before { background: var(--ready); }
+.slip::before { display: none; }
+
+@media (max-width: 1180px) {
+  .station { grid-template-columns: 1fr; }
+  .desk { border-left: 0; border-top: 1px solid var(--line); }
+  .lane-head { position: static; }
+}
+@media (max-width: 860px) {
+  .rail { grid-template-columns: 1fr; }
+  .lane { border-right: 0; border-bottom: 1px solid var(--line); }
+}

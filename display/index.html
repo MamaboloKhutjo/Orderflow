@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OrderFlow - Order display</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1 class="brand"><b>OrderFlow</b><span>Order status</span></h1>
+    <div class="bar-right"><span class="clock" id="clock" aria-hidden="true"></span></div>
+  </header>
+
+  <main class="board">
+    <p class="hint">Find the number on your receipt. When it turns green, collect your order at the counter.</p>
+    <div class="cols">
+      <section class="col" data-status="new" aria-labelledby="d-new">
+        <h2 id="d-new">Order received</h2>
+        <div class="slips" id="s-new" aria-live="polite"></div>
+      </section>
+      <section class="col" data-status="preparing" aria-labelledby="d-prep">
+        <h2 id="d-prep">Preparing</h2>
+        <div class="slips" id="s-preparing" aria-live="polite"></div>
+      </section>
+      <section class="col" data-status="ready" aria-labelledby="d-ready">
+        <h2 id="d-ready">Ready to collect</h2>
+        <div class="slips" id="s-ready" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

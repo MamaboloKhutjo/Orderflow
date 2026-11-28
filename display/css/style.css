@@ -1,0 +1,49 @@
+/* Customer display: big number slips in three columns, left to right = the order's journey */
+.board { padding: 24px 28px 48px; max-width: 1600px; margin: 0 auto; }
+.hint { margin: 0 0 26px; font-size: 20px; color: var(--text-dim); max-width: 60ch; }
+
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.col { background: var(--board-2); padding: 0 24px 32px; min-height: 60vh; border-right: 1px solid var(--line); --lane: var(--board-2); }
+.col:last-child { border-right: 0; }
+.col h2 {
+  margin: 0 -24px 20px; padding: 18px 24px 14px;
+  font: 800 38px/1 var(--display); letter-spacing: .03em;
+  border-bottom: 6px solid var(--c);
+}
+.col[data-status="new"] { --c: var(--new); }
+.col[data-status="preparing"] { --c: var(--prep); }
+.col[data-status="ready"] { --c: var(--ready); background: #17221d; --lane: #17221d; }
+
+.slips { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+
+.slip-d {
+  position: relative; background: var(--paper); color: var(--ink);
+  padding: 14px 14px 18px; border-radius: 3px;
+  box-shadow: 0 4px 8px rgba(0,0,0,.4);
+  border-left: 8px solid var(--c);
+  container-type: inline-size;
+}
+.slip-d .n { white-space: nowrap; font: 800 27cqw/.95 var(--display); letter-spacing: .01em; }
+.slip-d .n i { font-style: normal; font-weight: 600; color: var(--ink-dim); font-size: .6em; margin-right: 2px; }
+.slip-d .s { margin-top: 8px; font: 600 14px/1.2 var(--mono); color: var(--ink-dim); }
+
+/* ready is the loudest state: it's the one customers are waiting to read */
+.col[data-status="ready"] .slip-d { background: #f4f1e8; box-shadow: 0 0 0 3px var(--ready), 0 6px 14px rgba(0,0,0,.5); }
+.col[data-status="ready"] .slip-d .n { font-size: 29cqw; }
+.col[data-status="ready"] .slips { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.col[data-status="ready"] .slip-d .s { color: #1b6b47; }
+
+/* not yet accepted: faint, outlined stub */
+.col[data-status="new"] .slip-d { background: transparent; color: var(--text); box-shadow: none; border: 2px dashed var(--steel); border-left: 8px solid var(--new); }
+.col[data-status="new"] .slip-d .n i, .col[data-status="new"] .slip-d .s { color: var(--text-dim); }
+
+.col .empty { grid-column: 1 / -1; }
+.just-ready { animation: pulse 1.2s ease-out 2; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 3px var(--ready), 0 0 0 3px rgba(63,178,127,.8); } 100% { box-shadow: 0 0 0 3px var(--ready), 0 0 0 28px rgba(63,178,127,0); } }
+@media (prefers-reduced-motion: reduce) { .just-ready { animation: none; } }
+
+@media (max-width: 960px) {
+  .cols { grid-template-columns: 1fr; }
+  .col { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .col[data-status="ready"] { order: -1; }
+}

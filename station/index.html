@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OrderFlow - Station</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1 class="brand"><b>OrderFlow</b><span>Station</span></h1>
+    <div class="bar-right">
+      <span class="live">Live</span>
+      <span class="clock" id="clock" aria-hidden="true"></span>
+      <button class="btn ghost" id="add" type="button">Add demo order</button>
+    </div>
+  </header>
+
+  <main class="station">
+    <div class="rail" aria-label="Order tickets">
+      <section class="lane" data-status="new" aria-labelledby="h-new">
+        <header class="lane-head">
+          <h2 id="h-new">Incoming</h2><span class="count" id="c-new">0</span>
+          <p>Accept to confirm the kitchen has it</p>
+        </header>
+        <div class="tickets" id="l-new"></div>
+      </section>
+
+      <section class="lane" data-status="preparing" aria-labelledby="h-prep">
+        <header class="lane-head">
+          <h2 id="h-prep">Preparing</h2><span class="count" id="c-preparing">0</span>
+          <p>Accepted and being made</p>
+        </header>
+        <div class="tickets" id="l-preparing"></div>
+      </section>
+
+      <section class="lane" data-status="ready" aria-labelledby="h-ready">
+        <header class="lane-head">
+          <h2 id="h-ready">Ready</h2><span class="count" id="c-ready">0</span>
+          <p>Write the number on the package</p>
+        </header>
+        <div class="tickets" id="l-ready"></div>
+      </section>
+    </div>
+
+    <aside class="desk" aria-labelledby="h-desk">
+      <h2 id="h-desk">Collection desk</h2>
+      <p class="desk-help">Match the number on the customer's receipt to the number on the package.</p>
+
+      <form id="verify-form" autocomplete="off">
+        <label for="num">Receipt number</label>
+        <div class="entry">
+          <span aria-hidden="true">#</span>
+          <input id="num" inputmode="numeric" maxlength="4" placeholder="0000">
+        </div>
+        <button class="btn" type="submit">Check order</button>
+      </form>
+
+      <div id="result" aria-live="polite"></div>
+
+      <h3>Waiting to be collected</h3>
+      <div class="chips" id="chips"></div>
+
+      <h3>Handed over</h3>
+      <ul class="log" id="log"></ul>
+    </aside>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
