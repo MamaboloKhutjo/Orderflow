@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>Staff sign in — OrderFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body class="login-page">
+  <header class="site-header login-header"><a class="wordmark" href="index.html"><span class="mark">O</span>order<span>flow</span></a><a class="back-link" href="index.html">← Back to home</a></header>
+  <main class="login-main">
+    <section class="login-card">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR TEAM WORKSPACE</div>
+      <h1>Welcome<br><em>back.</em></h1>
+      <p class="login-lede">Choose your team role and enter your name to open the right OrderFlow workspace.</p>
+      <form id="login-form">
+        <label for="staff-name">Your name</label>
+        <input id="staff-name" name="staff-name" type="text" placeholder="e.g. Lerato Khumalo" autocomplete="name" required>
+        <label for="staff-role">Your workspace</label>
+        <select id="staff-role" name="staff-role" required>
+          <option value="" disabled selected>Choose your role</option>
+          <option value="till">Till team · create and send paid orders</option>
+          <option value="kitchen">Kitchen &amp; collection · prepare and hand over</option>
+          <option value="admin">Administrator · all workspaces and overview</option>
+        </select>
+        <button class="button button-orange login-submit" type="submit">Open my workspace <span aria-hidden="true">→</span></button>
+        <p class="login-feedback" id="login-feedback" role="status" aria-live="polite"></p>
+      </form>
+      <div class="login-secure"><span>◈</span> Demo access only. Sign-in is not verified by a server.</div>
+    </section>
+    <aside class="login-aside"><div class="aside-mark">O</div><p>Great service is a team effort.</p><span>ORDER FLOW · FRONT OF HOUSE TO KITCHEN</span><div class="aside-decoration">↗</div></aside>
+  </main>
+  <footer class="login-footer"><span>© 2026 OrderFlow</span><a href="index.html">Back to OrderFlow home</a></footer>
+  <script src="js/login.js"></script>
+</body>
+</html>

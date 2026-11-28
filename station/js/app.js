@@ -89,8 +89,6 @@ document.addEventListener('click', e => {
   if (btn.dataset.act === 'desk') fillDesk(id);
 });
 
-$('add').onclick = () => { const o = OrderStore.addDemo(); fresh.printed.add(o.id); render(); };
-
 /* ---------- collection desk ---------- */
 function fillDesk(id) {
   $('num').value = id;

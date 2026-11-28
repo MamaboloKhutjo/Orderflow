@@ -36,6 +36,7 @@ body {
   background: var(--board); color: var(--text);
   font: 16px/1.45 var(--body);
 }
+[hidden] { display: none !important; }
 button, input { font: inherit; }
 :focus-visible { outline: 3px solid var(--prep); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -49,6 +50,12 @@ button, input { font: inherit; }
 .brand b { font: 800 26px/1 var(--display); letter-spacing: .02em; }
 .brand span { font: 500 18px/1 var(--display); color: var(--text-dim); }
 .bar-right { display: flex; align-items: center; gap: 16px; }
+.role-nav { display: flex; align-items: center; gap: 5px; }
+.role-nav a { padding: 8px 10px; border-radius: 4px; color: var(--text-dim); font-size: 13px; text-decoration: none; }
+.role-nav a:hover, .role-nav a[aria-current="page"] { background: var(--board-3); color: var(--text); }
+.role-user { display: flex; flex-direction: column; line-height: 1.2; text-align: right; }
+.role-user b { font-size: 13px; color: var(--text); }
+.role-user small { margin-top: 3px; font-size: 11px; color: var(--text-dim); }
 .clock { font: 500 20px/1 var(--mono); color: var(--text-dim); }
 .live { display: inline-flex; align-items: center; gap: 8px; color: var(--text-dim); font-size: 14px; }
 .live::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--ready); box-shadow: 0 0 0 4px rgba(63,178,127,.18); }
@@ -166,6 +173,10 @@ button, input { font: inherit; }
   .btn { transition: none; }
 }
 @media (max-width: 700px) {
+  .role-nav { gap: 0; }
+  .role-nav a { padding: 7px 5px; font-size: 11px; }
+  .role-user { display: none; }
+  .bar-right { gap: 7px; }
   .bar { padding: 12px 16px; }
   .clock, .live { display: none; }
   .brand span { display: none; }

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rich Flavour - Till</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="bar">
+    <h1 class="brand"><b>Rich Flavour</b><span>Till</span></h1>
+    <div class="bar-right"><span class="demo-tag">POS stand-in. Your real POS replaces this screen.</span></div>
+  </header>
+
+  <!-- 1. choose -->
+  <main class="kiosk" id="screen-menu">
+    <section class="menu" aria-label="Menu">
+      <nav class="cats" id="cats" aria-label="Menu sections"></nav>
+      <div class="items" id="items"></div>
+    </section>
+
+    <aside class="cart" aria-labelledby="h-cart">
+      <h2 id="h-cart">Your order</h2>
+      <div class="ticket basket"><div class="paper">
+        <ul class="lines" id="lines"></ul>
+        <div class="perf"></div>
+        <div class="total"><span>Total</span><strong id="total">R 0.00</strong></div>
+      </div></div>
+      <button class="btn pay" id="pay" type="button" disabled>Payment received</button>
+      <button class="btn ghost clear" id="clear" type="button" hidden>Clear order</button>
+    </aside>
+  </main>
+
+  <!-- 2. receipt -->
+  <main class="center" id="screen-receipt" hidden>
+    <div class="done">
+      <div class="printer-wrap">
+        <div class="receipt sent" id="receipt"></div>
+      </div>
+      <div class="after">
+        <h2 id="done-title">Sent to the kitchen</h2>
+        <p>Check that <b id="done-num"></b> is on the receipt the POS printed, then hand it to the customer. The number shows on the display when the order is ready.</p>
+        <button class="btn" id="again" type="button">Next customer</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="../js/access.js"></script>
+  <script>OrderFlowAccess.guard('till');</script>
+  <script src="js/menu.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

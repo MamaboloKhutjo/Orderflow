@@ -13,7 +13,6 @@
     <div class="bar-right">
       <span class="live">Live</span>
       <span class="clock" id="clock" aria-hidden="true"></span>
-      <button class="btn ghost" id="add" type="button">Add demo order</button>
     </div>
   </header>
 
@@ -52,7 +51,7 @@
         <label for="num">Receipt number</label>
         <div class="entry">
           <span aria-hidden="true">#</span>
-          <input id="num" inputmode="numeric" maxlength="4" placeholder="0000">
+          <input id="num" inputmode="numeric" maxlength="8" placeholder="0000">
         </div>
         <button class="btn" type="submit">Check order</button>
       </form>
@@ -68,6 +67,8 @@
   </main>
 
   <script src="js/store.js"></script>
+  <script src="../js/access.js"></script>
+  <script>OrderFlowAccess.guard('station');</script>
   <script src="js/app.js"></script>
 </body>
 </html>

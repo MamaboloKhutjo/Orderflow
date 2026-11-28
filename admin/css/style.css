@@ -1,7 +1,7 @@
 /* Admin: counts as colour-edged tiles, activity as a till roll */
 .admin { max-width: 980px; margin: 0 auto; padding: 28px 28px 60px; display: grid; gap: 26px; }
 
-.tally { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tally { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
 .tile { background: var(--board-2); border: 1px solid var(--line); border-top: 6px solid var(--c); border-radius: 4px; padding: 16px 18px 18px; }
 .tile span { color: var(--text-dim); font-size: 15px; }
 .tile strong { display: block; margin-top: 6px; font: 800 64px/1 var(--display); }
@@ -20,6 +20,7 @@
 .roll-list li:last-child { border-bottom: 0; }
 .roll-list .id { font: 800 24px/1 var(--display); }
 .roll-list .what { color: var(--ink); }
+.roll-list .what small { display: block; margin-top: 3px; color: var(--ink-dim); font: 11px/1.35 var(--body); }
 .roll-list .when { color: var(--ink-dim); text-align: right; white-space: nowrap; }
 .tag { font: 800 15px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 3px; color: #fff; background: var(--c); }
 .tag.new { --c: var(--stamp-red); }
@@ -28,7 +29,6 @@
 .tag.collected { --c: #5d6670; }
 
 @media (max-width: 760px) {
-  .tally { grid-template-columns: repeat(2, 1fr); }
   .times { grid-template-columns: 1fr; }
   .roll-list li { grid-template-columns: 76px 1fr auto; }
   .roll-list .when { grid-column: 2 / -1; text-align: left; }
