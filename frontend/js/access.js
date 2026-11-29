@@ -37,7 +37,7 @@
       const role = roles[user.role];
       const navigation = user.role === 'admin'
         ? `<nav class="role-nav" aria-label="Workspaces">
-            <a href="../index.html">Home</a><a href="../admin/" ${page === 'admin' ? 'aria-current="page"' : ''}>Overview</a>
+            <a href="../../index.html">Home</a><a href="../admin/" ${page === 'admin' ? 'aria-current="page"' : ''}>Overview</a>
             <a href="../till/" ${page === 'till' ? 'aria-current="page"' : ''}>Till</a>
             <a href="../station/" ${page === 'station' ? 'aria-current="page"' : ''}>Kitchen</a>
             <a href="../display/" ${page === 'display' ? 'aria-current="page"' : ''}>Customer display</a>
