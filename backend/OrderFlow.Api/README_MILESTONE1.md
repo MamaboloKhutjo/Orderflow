@@ -42,7 +42,6 @@ Swagger is available in Development at the URL printed by `dotnet run` (usually 
 - `PATCH /api/orders/{id}/prepare`
 - `PATCH /api/orders/{id}/ready`
 - `PATCH /api/orders/{id}/collect`
-- `PATCH /api/orders/{id}/cancel`
 - `GET /api/display/orders`
 
 ## Example order request
@@ -60,7 +59,6 @@ Swagger is available in Development at the URL printed by `dotnet run` (usually 
 ## Status flow
 New -> Accepted -> Preparing -> Ready -> Collected
 
-Cancellation is permitted from New, Accepted, or Preparing. Invalid transitions return HTTP 409. Order numbers are strings to preserve leading zeroes. Internal IDs are GUIDs.
 
 ## Notes / limitations
 - This is an initial development milestone. Authentication/authorization, SignalR, POS integration, duplicate order-number policy, user attribution, robust error handling and production secrets management are not implemented yet.

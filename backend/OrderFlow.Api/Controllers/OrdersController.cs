@@ -39,9 +39,6 @@ public class OrdersController(OrdersService service) : ControllerBase
     [HttpPatch("{id:guid}/collect")]
     public Task<IActionResult> Collect(Guid id) => Transition(id, OrderStatus.Collected);
 
-    [HttpPatch("{id:guid}/cancel")]
-    public Task<IActionResult> Cancel(Guid id) => Transition(id, OrderStatus.Cancelled);
-
     private async Task<IActionResult> Transition(Guid id, OrderStatus target, string? note = null)
     {
         var (order, error) = await service.TransitionAsync(id, target, note);

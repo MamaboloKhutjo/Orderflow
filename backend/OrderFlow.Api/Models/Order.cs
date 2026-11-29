@@ -10,7 +10,6 @@ public class Order
     public DateTime? PreparingAtUtc { get; set; }
     public DateTime? ReadyAtUtc { get; set; }
     public DateTime? CollectedAtUtc { get; set; }
-    public DateTime? CancelledAtUtc { get; set; }
     public List<OrderItem> Items { get; set; } = [];
     public List<OrderStatusHistory> History { get; set; } = [];
 }

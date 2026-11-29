@@ -7,5 +7,4 @@ public enum OrderStatus
     Preparing = 2,
     Ready = 3,
     Collected = 4,
-    Cancelled = 5
 }
