@@ -1,3 +1,4 @@
+
 using Microsoft.EntityFrameworkCore;
 using OrderFlow.Api.Data;
 using OrderFlow.Api.Services;
@@ -25,5 +26,4 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseCors("Frontends");
 app.MapControllers();
-app.MapGet("/api/health", () => Results.Ok(new { status = "healthy", service = "OrderFlow API", timestampUtc = DateTime.UtcNow }));
 app.Run();
