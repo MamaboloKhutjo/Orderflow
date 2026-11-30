@@ -44,10 +44,11 @@ public class OrdersController(OrdersService service) : ControllerBase
 
     [HttpPatch("{id:guid}/ready")]
     [Authorize(Roles = "kitchen,admin")]
-    public Task<IActionResult> Ready(Guid id) => Transition(id, OrderStatus.Ready, "Marked ready; package identification and placement to be confirmed by kitchen staff.");
+    public Task<IActionResult> Ready(Guid id) =>
+        Transition(id, OrderStatus.Ready, "Marked ready; package identification and placement to be confirmed by kitchen staff.");
 
     [HttpPatch("{id:guid}/collect")]
-    [Authorize(Roles = "till,kitchen,admin")]
+    [Authorize(Roles = "till,kitchen,admin")
     public Task<IActionResult> Collect(Guid id) => Transition(id, OrderStatus.Collected);
 
     private async Task<IActionResult> Transition(Guid id, OrderStatus target, string? note = null)
