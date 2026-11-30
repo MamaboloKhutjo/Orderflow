@@ -47,7 +47,10 @@ public class OrdersService(OrderFlowDbContext db)
     public Task<List<DisplayOrderDto>> GetDisplayOrdersAsync()
     {
         return db.Orders
-            .Where(o => o.Status == OrderStatus.Preparing || o.Status == OrderStatus.Ready)
+            .Where(o => o.Status == OrderStatus.New ||
+                    o.Status == OrderStatus.Accepted ||
+                    o.Status == OrderStatus.Preparing ||
+                    o.Status == OrderStatus.Ready)
             .OrderBy(o => o.CreatedAtUtc)
             .Select(o => new DisplayOrderDto
             {
