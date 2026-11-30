@@ -18,7 +18,7 @@
       <h1>Welcome<br><em>back.</em></h1>
       <div id="credential-notice" class="credential-notice" role="status" hidden></div>
       <section id="setup-panel" hidden>
-        <p class="login-lede">Set up the first administrator account for this demo. OrderFlow will generate its Staff ID and temporary PIN.</p>
+        <p class="login-lede">Set up the first administrator account for this demo. OrderFlow will generate its Username and temporary PIN.</p>
         <form id="first-admin-form">
           <label for="owner-name">Administrator name</label>
           <input id="owner-name" name="owner-name" type="text" placeholder="e.g. Restaurant owner" autocomplete="name" required>
@@ -26,22 +26,22 @@
         </form>
       </section>
       <section id="login-panel" hidden>
-        <p class="login-lede">Use the Staff ID and PIN given to you by an administrator.</p>
+        <p class="login-lede">Use the Username and PIN given to you by an administrator.</p>
         <form id="login-form">
-          <label for="staff-id">Staff ID</label>
-          <input id="staff-id" name="staff-id" type="text" placeholder="OF-0001" autocomplete="username" required>
+          <label for="staff-id">Username</label>
+          <input id="staff-id" name="staff-id" type="text" placeholder="Username" autocomplete="username" required>
           <label for="staff-pin">PIN</label>
-          <input id="staff-pin" name="staff-pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN" autocomplete="current-password" required>
+          <input id="staff-pin" name="staff-pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Password" autocomplete="current-password" required>
           <button class="button button-orange login-submit" type="submit">Open my workspace <span aria-hidden="true">→</span></button>
           <p class="login-feedback" id="login-feedback" role="status" aria-live="polite"></p>
         </form>
       </section>
-      <div class="login-secure"><span>◈</span> Demo accounts are stored in this browser. This is not secure production sign-in.</div>
+      <div class="login-secure"><span>◈</span> Sign-in is securely verified by the OrderFlow server.</div>
     </section>
     <aside class="login-aside"><div class="aside-mark">O</div><p>Great service is a team effort.</p><span>ORDERFLOW · FRONT OF HOUSE TO KITCHEN</span><div class="aside-decoration">↗</div></aside>
   </main>
   <footer class="login-footer"><span>© 2026 OrderFlow</span><a href="../index.html">Back to OrderFlow home</a></footer>
-  <script src="js/staff.js"></script>
+  <script src="shared/api.js"></script>
   <script src="js/login.js"></script>
 </body>
 </html>

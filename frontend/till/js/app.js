@@ -81,12 +81,16 @@ function show(name) {
 $('pay').onclick = checkout;
 
 /* ---------- payment received: the paid order goes to the kitchen ---------- */
-function checkout() {
+async function checkout() {
   const lines = [...cart.values()].map(({ item, q }) => ({ q, n: item.n, p: item.p }));
-  const order = OrderStore.receive({ items: lines });
-  showReceipt(order);
-  cart.clear();
-  renderCart();
+  try {
+    const order = await OrderStore.receive({ items: lines });
+    showReceipt(order);
+    cart.clear();
+    renderCart();
+  } catch (err) {
+    alert("Order could not be sent to the kitchen: " + (err.message || "API connection failed"));
+  }
 }
 
 function showReceipt(o) {

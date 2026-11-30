@@ -22,10 +22,12 @@ public class OrdersController(OrdersService service) : ControllerBase
     }
 
     [HttpGet]
+    [Authorize(Roles = "till,kitchen,admin")]
     public async Task<ActionResult<IEnumerable<OrderResponse>>> GetAll([FromQuery] bool activeOnly = false) =>
         Ok((await service.GetAllAsync(activeOnly)).Select(OrderResponse.From));
 
     [HttpGet("{id:guid}")]
+    [Authorize(Roles = "till,kitchen,admin")]
     public async Task<ActionResult<OrderResponse>> GetById(Guid id)
     {
         var order = await service.GetAsync(id);
@@ -33,15 +35,19 @@ public class OrdersController(OrdersService service) : ControllerBase
     }
 
     [HttpPatch("{id:guid}/accept")]
+    [Authorize(Roles = "till,admin")]
     public Task<IActionResult> Accept(Guid id) => Transition(id, OrderStatus.Accepted);
 
     [HttpPatch("{id:guid}/prepare")]
+    [Authorize(Roles = "kitchen,admin")]
     public Task<IActionResult> Prepare(Guid id) => Transition(id, OrderStatus.Preparing);
 
     [HttpPatch("{id:guid}/ready")]
+    [Authorize(Roles = "kitchen,admin")]
     public Task<IActionResult> Ready(Guid id) => Transition(id, OrderStatus.Ready, "Marked ready; package identification and placement to be confirmed by kitchen staff.");
 
     [HttpPatch("{id:guid}/collect")]
+    [Authorize(Roles = "till,kitchen,admin")]
     public Task<IActionResult> Collect(Guid id) => Transition(id, OrderStatus.Collected);
 
     private async Task<IActionResult> Transition(Guid id, OrderStatus target, string? note = null)

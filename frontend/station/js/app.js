@@ -84,8 +84,8 @@ document.addEventListener('click', e => {
   if (btn.dataset.fill) return fillDesk(btn.dataset.fill);
 
   const id = btn.dataset.id;
-  if (btn.dataset.act === 'accept') { fresh.stamped.add(id); OrderStore.advance(id, 'preparing'); }
-  if (btn.dataset.act === 'ready') { fresh.stamped.add(id); OrderStore.advance(id, 'ready'); }
+  if (btn.dataset.act === 'accept') { fresh.stamped.add(id); OrderStore.advance(id, 'preparing').catch(err => alert(err.message)); }
+  if (btn.dataset.act === 'ready') { fresh.stamped.add(id); OrderStore.advance(id, 'ready').catch(err => alert(err.message)); }
   if (btn.dataset.act === 'desk') fillDesk(id);
 });
 
@@ -139,12 +139,12 @@ $('result').addEventListener('click', e => {
   const b = e.target.closest('[data-handover]');
   if (!b) return;
   const id = b.dataset.handover;
-  OrderStore.advance(id, 'collected');
-  $('result').innerHTML = `<div class="ticket slip ok"><div class="paper">
+  OrderStore.advance(id, 'collected').then(() => { $('result').innerHTML = `<div class="ticket slip ok"><div class="paper">
     <h4>Order #${id} handed over</h4><p>Marked as collected at ${OF.clock(Date.now())}.</p>
     <div class="stamp abs done slam">Collected</div></div></div>`;
   $('num').value = '';
   $('num').focus();
+  }).catch(err => alert(err.message));
 });
 
 /* ---------- live updates ---------- */

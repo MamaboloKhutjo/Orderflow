@@ -1,100 +1,11 @@
-/* Admin overview: live counts, average stage times and staff activity from the demo store. */
-const $ = id => document.getElementById(id);
-const tagLabel = { new: 'Incoming', preparing: 'Preparing', ready: 'Ready', collected: 'Collected' };
-
-function avg(pairs) {
-  const d = pairs.filter(([a, b]) => a != null && b != null).map(([a, b]) => b - a);
-  if (!d.length) return '–';
-  const m = d.reduce((x, y) => x + y, 0) / d.length / 60000;
-  return m < 1 ? 'Under 1 min' : Math.round(m) + ' min';
-}
-
-function render() {
-  const orders = OrderStore.all();
-  ['new', 'preparing', 'ready', 'collected'].forEach(s => { $('t-' + s).textContent = orders.filter(o => o.status === s).length; });
-  $('avg-accept').textContent = avg(orders.map(o => [o.t.placed, o.t.accepted]));
-  $('avg-prep').textContent = avg(orders.map(o => [o.t.accepted, o.t.ready]));
-  $('avg-wait').textContent = avg(orders.map(o => [o.t.ready, o.t.collected]));
-
-  const last = o => o.t.collected || o.t.ready || o.t.accepted || o.t.placed;
-  const events = orders.flatMap(o => (o.events && o.events.length ? o.events : [{
-    at: last(o), action: 'Existing demo activity', actor: { name: 'Before staff sign-in was added' }
-  }]).map(event => ({ order: o, event })))
-    .sort((a, b) => b.event.at - a.event.at).slice(0, 15);
-  $('roll').innerHTML = events.map(({ order: o, event }) => `
-    <li>
-      <span class="id">#${o.id}</span>
-      <span class="what">${OF.esc(event.action)}<small>${OF.esc(event.actor && event.actor.name || 'Unknown staff')} ${event.actor && event.actor.id ? '· ' + OF.esc(event.actor.id) : ''} · ${o.items.map(i => `${i.q} × ${OF.esc(i.n)}`).join(', ')}</small></span>
-      <span class="tag ${o.status}">${tagLabel[o.status]}</span>
-      <span class="when">${OF.ago(event.at)}</span>
-    </li>`).join('');
-  $('roll-date').textContent = new Date().toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' });
-}
-
-function renderStaff() {
-  const current = OrderFlowAccess.current();
-  const staff = StaffDirectory.list();
-  $('staff-rows').innerHTML = staff.map(person => `
-    <tr>
-      <td><strong>${OF.esc(person.name)}</strong></td>
-      <td><code>${OF.esc(person.id)}</code></td>
-      <td><select data-role="${OF.esc(person.id)}" aria-label="Role for ${OF.esc(person.name)}" ${person.id === current.id ? 'disabled' : ''}>
-        ${Object.entries(StaffDirectory.roles).map(([role, label]) => `<option value="${role}" ${person.role === role ? 'selected' : ''}>${OF.esc(label)}</option>`).join('')}
-      </select></td>
-      <td><span class="staff-state ${person.active ? 'active' : 'inactive'}">${person.active ? 'Active' : 'Inactive'}</span></td>
-      <td class="staff-actions"><button class="btn ghost staff-toggle" type="button" data-pin="${OF.esc(person.id)}">Reset PIN</button><button class="btn ghost staff-toggle" type="button" data-toggle="${OF.esc(person.id)}" ${person.id === current.id ? 'disabled' : ''}>${person.active ? 'Deactivate' : 'Reactivate'}</button></td>
-    </tr>`).join('');
-
-  const audit = StaffDirectory.audit().slice(0, 6);
-  $('staff-audit-list').innerHTML = audit.map(event => `<li><span><b>${OF.esc(event.actor.name)}</b> ${OF.esc(event.action)}: ${OF.esc(event.staffName)} <code>${OF.esc(event.staffId)}</code></span><time>${new Date(event.at).toLocaleString('en-ZA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</time></li>`).join('') || '<li>No account changes yet.</li>';
-}
-
-$('staff-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const result = StaffDirectory.create($('new-staff-name').value, $('new-staff-role').value);
-  if (!result.ok) {
-    $('staff-feedback').textContent = result.error;
-    return;
-  }
-  const record = result.record;
-  $('staff-feedback').innerHTML = `Account created. Share these details with ${OF.esc(record.name)}: <b>${OF.esc(record.id)}</b> · temporary PIN <b>${OF.esc(record.pin)}</b>.`;
-  $('new-staff-name').value = '';
-  renderStaff();
-});
-
-$('staff-rows').addEventListener('change', event => {
-  const select = event.target.closest('[data-role]');
-  if (!select) return;
-  if (!StaffDirectory.update(select.dataset.role, { role: select.value })) {
-    $('staff-feedback').textContent = 'That change would lock your account or leave the restaurant without an active administrator.';
-  } else {
-    $('staff-feedback').textContent = 'Staff role updated.';
-  }
-  renderStaff();
-});
-
-$('staff-rows').addEventListener('click', event => {
-  const pinButton = event.target.closest('[data-pin]');
-  if (pinButton) {
-    const person = StaffDirectory.byId(pinButton.dataset.pin);
-    const pin = StaffDirectory.resetPin(person.id);
-    $('staff-feedback').textContent = pin ? `New PIN for ${person.name} (${person.id}): ${pin}. Share it with the staff member.` : 'Could not reset that PIN.';
-    renderStaff();
-    return;
-  }
-  const button = event.target.closest('[data-toggle]');
-  if (!button) return;
-  const person = StaffDirectory.byId(button.dataset.toggle);
-  if (!StaffDirectory.update(person.id, { active: !person.active })) {
-    $('staff-feedback').textContent = 'That change would lock your account or leave the restaurant without an active administrator.';
-  } else {
-    $('staff-feedback').textContent = `Staff account ${person.active ? 'deactivated' : 'reactivated'}.`;
-  }
-  renderStaff();
-});
-
-$('reset').onclick = () => { if (confirm('Reset all demo orders to the starting set?')) OrderStore.reset(); };
-OrderStore.subscribe(render);
-setInterval(render, 30000);
-render();
-renderStaff();
+/* Admin: metrics and account management backed by OrderFlow API */
+const $=id=>document.getElementById(id);const tagLabel={new:'Incoming',preparing:'Preparing',ready:'Ready',collected:'Collected'};
+function avg(pairs){const d=pairs.filter(([a,b])=>a!=null&&b!=null).map(([a,b])=>b-a);if(!d.length)return'–';const m=d.reduce((x,y)=>x+y,0)/d.length/60000;return m<1?'Under 1 min':Math.round(m)+' min';}
+function render(){const orders=OrderStore.all();['new','preparing','ready','collected'].forEach(s=>{$('t-'+s).textContent=orders.filter(o=>o.status===s).length;});$('avg-accept').textContent=avg(orders.map(o=>[o.t.placed,o.t.accepted]));$('avg-prep').textContent=avg(orders.map(o=>[o.t.accepted,o.t.ready]));$('avg-wait').textContent=avg(orders.map(o=>[o.t.ready,o.t.collected]));const events=orders.flatMap(o=>(o.history||[]).map(h=>({order:o,event:{at:new Date(h.changedAtUtc).getTime(),action:h.note||h.status,actor:{name:h.changedBy||'System'}}}))).sort((a,b)=>b.event.at-a.event.at).slice(0,15);$('roll').innerHTML=events.map(({order:o,event})=>`<li><span class="id">#${OF.esc(o.id)}</span><span class="what">${OF.esc(event.action)}<small>${OF.esc(event.actor.name)} · ${o.items.map(i=>`${i.q} × ${OF.esc(i.n)}`).join(', ')}</small></span><span class="tag ${o.status}">${tagLabel[o.status]}</span><span class="when">${OF.ago(event.at)}</span></li>`).join('')||'<li>No order activity available yet.</li>';$('roll-date').textContent=new Date().toLocaleDateString('en-ZA',{day:'numeric',month:'short',year:'numeric'});}
+const roleNames={admin:'Administrator',kitchen:'Kitchen & collection',till:'Till team'};let staffCache=[];
+async function renderStaff(){try{staffCache=await OrderFlowAPI.request('/staff');const current=OrderFlowAccess.current();$('staff-rows').innerHTML=staffCache.map(p=>`<tr><td><strong>${OF.esc(p.displayName)}</strong></td><td><code>${OF.esc(p.username)}</code></td><td><select data-role="${p.id}" ${p.id===current.id?'disabled':''}>${Object.entries(roleNames).map(([r,n])=>`<option value="${r}" ${p.role===r?'selected':''}>${OF.esc(n)}</option>`).join('')}</select></td><td><span class="staff-state ${p.isActive?'active':'inactive'}">${p.isActive?'Active':'Inactive'}</span></td><td class="staff-actions"><button class="btn ghost staff-toggle" data-reset="${p.id}" type="button">Reset password</button><button class="btn ghost staff-toggle" data-toggle="${p.id}" type="button" ${p.id===current.id?'disabled':''}>${p.isActive?'Deactivate':'Reactivate'}</button></td></tr>`).join('');$('staff-audit-list').innerHTML='<li>Account changes are recorded by the server as account state updates. Dedicated audit history is not yet available.</li>';}catch(e){$('staff-feedback').textContent='Staff directory could not load: '+e.message;}}
+$('staff-form').addEventListener('submit',async e=>{e.preventDefault();const name=$('new-staff-name').value.trim(),username=$('new-staff-username').value.trim(),role=$('new-staff-role').value,password='OF-'+cryptoRandom();try{const record=await OrderFlowAPI.request('/staff',{method:'POST',body:JSON.stringify({username,displayName:name,role,password})});$('staff-feedback').textContent=`Account created for ${record.displayName}. Username: ${record.username}. Temporary password: ${password}. Share it securely and ask them to change it; password-change workflow is not yet available.`;$('new-staff-name').value='';$('new-staff-username').value='';await renderStaff();}catch(err){$('staff-feedback').textContent=err.message;}});
+function cryptoRandom(){return Math.random().toString(36).slice(2,6).toUpperCase()+Math.random().toString(36).slice(2,6)+'!7';}
+$('staff-rows').addEventListener('change',async e=>{const el=e.target.closest('[data-role]');if(!el)return;try{await OrderFlowAPI.request('/staff/'+el.dataset.role,{method:'PATCH',body:JSON.stringify({role:el.value})});$('staff-feedback').textContent='Role updated.';await renderStaff();}catch(err){$('staff-feedback').textContent=err.message;await renderStaff();}});
+$('staff-rows').addEventListener('click',async e=>{const reset=e.target.closest('[data-reset]');if(reset){const p=staffCache.find(x=>x.id===reset.dataset.reset);const pass='OF-'+cryptoRandom();try{await OrderFlowAPI.request('/staff/'+p.id+'/reset-password',{method:'POST',body:JSON.stringify({password:pass})});$('staff-feedback').textContent=`Temporary password reset for ${p.displayName}: ${pass}. Share it securely.`;}catch(err){$('staff-feedback').textContent=err.message;}return;}const b=e.target.closest('[data-toggle]');if(!b)return;const p=staffCache.find(x=>x.id===b.dataset.toggle);try{await OrderFlowAPI.request('/staff/'+p.id,{method:'PATCH',body:JSON.stringify({isActive:!p.isActive})});$('staff-feedback').textContent='Account state updated.';await renderStaff();}catch(err){$('staff-feedback').textContent=err.message;await renderStaff();}});
+OrderStore.subscribe(render);render();renderStaff();

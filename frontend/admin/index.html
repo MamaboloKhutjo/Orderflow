@@ -11,20 +11,20 @@
   <header class="bar">
     <h1 class="brand"><b>OrderFlow</b><span>Admin</span></h1>
     <div class="bar-right">
-      <button class="btn ghost" id="reset" type="button">Reset demo data</button>
+      <span class="live-label">Live data</span>
     </div>
   </header>
 
   <main class="admin">
     <section class="staff-panel" aria-labelledby="h-staff">
-      <div class="staff-heading"><div><span class="staff-eyebrow">ADMINISTRATOR ACCESS</span><h2 id="h-staff">Manage your team</h2><p>Create Staff IDs and assign each person a workspace.</p></div><span class="staff-lock">Only administrators can manage accounts</span></div>
+      <div class="staff-heading"><div><span class="staff-eyebrow">ADMINISTRATOR ACCESS</span><h2 id="h-staff">Manage your team</h2><p>Create accounts and assign each person a workspace.</p></div><span class="staff-lock">Only administrators can manage accounts</span></div>
       <form id="staff-form" class="staff-form">
-        <label><span>Staff member name</span><input id="new-staff-name" name="name" required placeholder="Full name"></label>
+        <label><span>Display name</span><input id="new-staff-name" name="name" required placeholder="Full name"></label><label><span>Username</span><input id="new-staff-username" name="username" required minlength="3" placeholder="username"></label>
         <label><span>Assign workspace</span><select id="new-staff-role" name="role"><option value="till">Till team</option><option value="kitchen">Kitchen &amp; collection</option><option value="admin">Administrator</option></select></label>
         <button class="btn" type="submit">Create staff account</button>
       </form>
       <p id="staff-feedback" class="staff-feedback" role="status" aria-live="polite"></p>
-      <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Staff member</th><th>Staff ID</th><th>Role</th><th>Status</th><th>Account actions</th></tr></thead><tbody id="staff-rows"></tbody></table></div>
+      <div class="staff-table-wrap"><table class="staff-table"><thead><tr><th>Staff member</th><th>Username</th><th>Role</th><th>Status</th><th>Account actions</th></tr></thead><tbody id="staff-rows"></tbody></table></div>
       <div class="staff-audit"><h3>Recent account changes</h3><ul id="staff-audit-list"></ul></div>
     </section>
 
@@ -42,7 +42,7 @@
     </section>
 
     <section class="roll-wrap" aria-labelledby="h-act">
-      <div class="roll-title"><h2 id="h-act">Order activity</h2><button class="btn ghost" id="reset" type="button">Reset demo data</button></div>
+      <div class="roll-title"><h2 id="h-act">Order activity</h2><span class="live-label">Live data</span></div>
       <div class="ticket roll"><div class="paper">
         <div class="roll-head">Till roll<span id="roll-date"></span></div>
         <div class="perf"></div>
@@ -51,7 +51,7 @@
     </section>
   </main>
 
-  <script src="../js/staff.js"></script>
+  <script src="../shared/api.js"></script>
   <script src="../js/access.js"></script>
   <script>OrderFlowAccess.guard('admin');</script>
   <script src="js/store.js"></script>
