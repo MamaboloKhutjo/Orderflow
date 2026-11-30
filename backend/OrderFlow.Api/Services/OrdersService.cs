@@ -44,6 +44,21 @@ public class OrdersService(OrderFlowDbContext db)
         return query.OrderBy(o => o.CreatedAtUtc).ToListAsync();
     }
 
+    public Task<List<DisplayOrderDto>> GetDisplayOrdersAsync()
+    {
+        return db.Orders
+            .Where(o => o.Status == OrderStatus.Preparing || o.Status == OrderStatus.Ready)
+            .OrderBy(o => o.CreatedAtUtc)
+            .Select(o => new DisplayOrderDto
+            {
+                OrderNumber = o.OrderNumber,
+                Status = o.Status.ToString(),
+                CreatedAtUtc = o.CreatedAtUtc,
+                ReadyAtUtc = o.ReadyAtUtc
+            })
+            .ToListAsync();
+    }
+
     public Task<Order?> GetAsync(Guid id) =>
         db.Orders
             .Include(o => o.Items)
@@ -51,7 +66,7 @@ public class OrdersService(OrderFlowDbContext db)
             .FirstOrDefaultAsync(o => o.Id == id);
 
     public async Task<(Order? Order, string? Error)> TransitionAsync(
-        Guid id, OrderStatus target, string? note = null)
+        Guid id, OrderStatus target, string? note = null, string? changedBy = null)
     {
         var order = await GetAsync(id);
 
@@ -85,7 +100,8 @@ public class OrdersService(OrderFlowDbContext db)
             OrderId = order.Id,
             Status = target,
             ChangedAtUtc = now,
-            Note = note
+            Note = note,
+            ChangedBy = changedBy
         });
 
         await db.SaveChangesAsync();

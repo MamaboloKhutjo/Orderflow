@@ -7,7 +7,7 @@ public class CreateOrderRequest
     [Required, StringLength(32)]
     public string OrderNumber { get; set; } = string.Empty;
 
-    [MinLength(1)]
+    [MinLength(1), MaxLength(50)]
     public List<CreateOrderItemRequest> Items { get; set; } = [];
 }
 

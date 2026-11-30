@@ -6,3 +6,16 @@
 **/appsettings.Local.json
 *.user
 *.suo
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Local ASP.NET configuration
+appsettings.Development.json
+**/appsettings.Local.json
+
+# Temporary code backups
+*.bak
+*.bak-*

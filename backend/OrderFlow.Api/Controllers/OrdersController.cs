@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.RateLimiting;
 using OrderFlow.Api.DTOs;
 using OrderFlow.Api.Models;
 using OrderFlow.Api.Services;
@@ -6,10 +8,13 @@ using OrderFlow.Api.Services;
 namespace OrderFlow.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/orders")]
 public class OrdersController(OrdersService service) : ControllerBase
 {
     [HttpPost]
+    [AllowAnonymous]
+    [EnableRateLimiting("orders")]
     public async Task<ActionResult<OrderResponse>> Create(CreateOrderRequest request)
     {
         var order = await service.CreateAsync(request);
@@ -41,7 +46,8 @@ public class OrdersController(OrdersService service) : ControllerBase
 
     private async Task<IActionResult> Transition(Guid id, OrderStatus target, string? note = null)
     {
-        var (order, error) = await service.TransitionAsync(id, target, note);
+        var changedBy = User.Identity?.Name ?? "Unknown";
+        var (order, error) = await service.TransitionAsync(id, target, note, changedBy);
         if (order is null) return NotFound(new { message = error });
         if (error is not null) return Conflict(new { message = error, currentStatus = order.Status.ToString() });
         return Ok(OrderResponse.From(order));
